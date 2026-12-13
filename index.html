@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b40">
+  <title>Visita técnica | Instalações elétricas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Início">
+      <span class="brand-mark">E</span>
+      <span><strong>LEVANTAMENTO ELÉTRICO</strong><small>Checklist de visita técnica</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="save-state" id="save-state"><i></i> Guardado neste dispositivo</span>
+      <button class="button button-quiet" id="export-data">Exportar dados ▾</button>
+      <button class="button button-quiet" id="import-data">Importar dados</button>
+      <button class="button button-primary" id="print-report">Gerar relatório ▾</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">REGISTO DE VISITA</p>
+        <h1>Instalações elétricas<br><span>de utilização</span></h1>
+        <p class="intro-copy">Registe a visita, avalie cada ponto e prepare o relatório técnico.</p>
+      </div>
+      <div class="visit-chip"><span class="live-dot"></span><span id="visit-progress">0 pontos avaliados</span></div>
+    </section>
+
+    <section class="visit-card panel" aria-labelledby="visit-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / IDENTIFICAÇÃO</p><h2 id="visit-title">Dados da visita</h2></div><span class="step-number">01</span></div>
+      <div class="form-grid">
+        <label class="field field-wide">Local / instalação<input data-visit="site" placeholder="Ex.: Unidade industrial de Vila Flor"></label>
+        <label class="field">Data da visita<input type="date" data-visit="date"></label>
+        <label class="field">Técnico responsável<input data-visit="technician" placeholder="Nome do técnico"></label>
+        <label class="field">N.º OE<input data-visit="oe" placeholder="Número"></label>
+        <label class="field">N.º DGEG<input data-visit="dgeg" placeholder="Número"></label>
+        <label class="field field-wide">Resumo da visita<textarea data-visit="summary" rows="3" placeholder="Âmbito, contexto e principais conclusões"></textarea></label>
+        <label class="field field-wide">Principais pontos a intervir<textarea data-visit="actions" rows="3" placeholder="Um ponto por linha"></textarea></label>
+        <label class="field field-wide">Notas adicionais<textarea data-visit="notes" rows="2" placeholder="Notas gerais para o relatório"></textarea></label>
+      </div>
+    </section>
+
+    <section class="checklist-section" aria-labelledby="checklist-title">
+      <div class="section-heading checklist-heading"><div><p class="eyebrow">02 / LEVANTAMENTO</p><h2 id="checklist-title">Infraestruturas e locais</h2><p class="section-subtitle">Adicione uma instância por quadro, equipamento ou local a verificar.</p></div><button class="button button-primary add-main" id="add-infrastructure">＋ Adicionar infraestrutura</button></div>
+      <div class="toolbar"><div id="status-summary" class="status-summary"></div><button class="text-button" id="expand-all">Expandir tudo</button></div>
+      <div id="infrastructure-list" class="infrastructure-list"></div>
+      <div id="empty-state" class="empty-state" hidden><span class="empty-icon">＋</span><h3>Comece por adicionar uma infraestrutura</h3><p>Escolha uma tipologia do modelo ou crie uma checklist personalizada.</p><button class="button button-primary" id="add-first">Adicionar primeira infraestrutura</button></div>
+    </section>
+
+    <footer class="app-footer"><span>Checklist de levantamento elétrico</span><span>Os dados ficam guardados neste dispositivo.</span></footer>
+  <article id="report" class="report" hidden></article>
+  </main>
+  <dialog id="add-dialog" class="dialog"><form method="dialog" id="add-form"><div class="dialog-head"><div><p class="eyebrow">NOVA INSTÂNCIA</p><h2>Adicionar infraestrutura</h2></div><button class="icon-button" value="cancel" aria-label="Fechar">×</button></div><label class="field">Tipologia<select id="type-select"></select></label><label class="field">Nome / identificação<input id="instance-name" placeholder="Ex.: QGBT, QE da oficina, Gerador 1"></label><p class="dialog-note">Pode adicionar várias instâncias da mesma tipologia durante a visita.</p><div class="dialog-actions"><button class="button button-quiet" value="cancel">Cancelar</button><button class="button button-primary" id="confirm-add" value="default">Adicionar</button></div></form></dialog>
+  <dialog id="export-dialog" class="dialog action-dialog"><div class="dialog-head"><div><p class="eyebrow">EXPORTAR DADOS</p><h2>Escolha o formato</h2></div><button class="icon-button" data-close-dialog="export-dialog" aria-label="Fechar">×</button></div><button class="format-option" id="export-xlsx"><strong>Excel (.xlsx)</strong><span>Visita e pontos de verificação em folhas de cálculo</span></button><button class="format-option" id="export-json"><strong>Cópia de segurança (.json)</strong><span>Inclui os dados e as fotografias para importar mais tarde</span></button></dialog>
+  <dialog id="report-dialog" class="dialog action-dialog"><div class="dialog-head"><div><p class="eyebrow">GERAR RELATÓRIO</p><h2>Escolha o formato</h2></div><button class="icon-button" data-close-dialog="report-dialog" aria-label="Fechar">×</button></div><button class="format-option" id="report-docx"><strong>Documento Word (.docx)</strong><span>Descarregar o relatório editável</span></button><button class="format-option" id="report-pdf"><strong>Guardar como PDF</strong><span>Gerar o PDF através da janela do navegador</span></button><button class="format-option" id="report-print"><strong>Imprimir</strong><span>Enviar o relatório para uma impressora</span></button></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
